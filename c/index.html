@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Fish Rescue — a friend challenged you</title>
+<!-- Challenge a friend C4. Published from ProjectDocs/privacy-site/c/index.html
+     in the game's repo to skgksrnrdls/fish-rescue-privacy (GitHub Pages).
+     A challenge link is .../c/#<code>. The code stays after '#', so it never
+     reaches the web server; this page reads it in the browser, shows the score
+     to beat and hands the code to the game as fishrescue://challenge/<code>
+     (AndroidManifest.xml intent filter). No app: the Play Store listing.
+     No images, fonts, cookies or scripts from anywhere else. -->
+<style>
+  :root { --ink:#10314a; --muted:#46627a; --card:#fffdf6; --accent:#c2501f; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         padding:24px 16px; color:var(--ink);
+         background:linear-gradient(180deg,#5fd0e6 0%,#1d93c4 55%,#0b5e93 100%);
+         font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .card { width:100%; max-width:420px; background:var(--card); border-radius:24px;
+          padding:30px 24px 26px; text-align:center; box-shadow:0 14px 36px rgba(4,40,72,.35); }
+  .fish { width:84px; height:56px; margin:0 auto 10px; display:block; }
+  h1 { font-size:1.6rem; line-height:1.2; margin:0 0 10px; }
+  .label { margin:14px 0 0; color:var(--muted); font-size:.95rem; }
+  .score { margin:0; font-size:3.2rem; font-weight:800; line-height:1.1; color:var(--accent); }
+  .rules { margin:6px 0 20px; color:var(--muted); font-size:.95rem; }
+  .btn { display:block; width:100%; padding:15px 18px; border-radius:999px; font-weight:700;
+         font-size:1.05rem; text-decoration:none; margin-top:12px; }
+  .open { background:linear-gradient(180deg,#ffd9b0,#ffad6b); color:#5a2a0a; }
+  .store { background:#e3f2fb; color:#0b4f7a; }
+  .hint { margin:16px 0 0; color:var(--muted); font-size:.85rem; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<main class="card">
+  <svg class="fish" viewBox="0 0 84 56" aria-hidden="true">
+    <path d="M10 28 L0 12 L0 44 Z" fill="#ff8a3d"/>
+    <ellipse cx="44" cy="28" rx="34" ry="24" fill="#ff8a3d"/>
+    <path d="M30 6 Q36 28 30 50" stroke="#fff" stroke-width="7" fill="none"/>
+    <path d="M52 5 Q58 28 52 51" stroke="#fff" stroke-width="7" fill="none"/>
+    <circle cx="66" cy="22" r="5" fill="#10314a"/>
+  </svg>
+  <h1 id="title">A friend challenged you!</h1>
+  <div id="scoreBlock" class="hidden">
+    <p class="label" id="label">Score to beat</p>
+    <p class="score" id="score"></p>
+  </div>
+  <p class="rules" id="rules">Same board, same fish, 90 seconds.</p>
+  <a class="btn open" id="open" href="#">Open in Fish Rescue</a>
+  <a class="btn store" id="store" href="https://play.google.com/store/apps/details?id=com.bulgasarinim.fishrescue">Get Fish Rescue on Google Play</a>
+  <p class="hint" id="hint">No game yet? Install it, then tap the link again.</p>
+</main>
+<script>
+(function () {
+  var T = {
+    en: ["A friend challenged you!", "Score to beat", "Same board, same fish, 90 seconds.", "Open in Fish Rescue", "Get Fish Rescue on Google Play", "No game yet? Install it, then tap the link again."],
+    de: ["Du wurdest herausgefordert!", "Zu schlagen", "Gleiches Spielfeld, gleiche Fische, 90 Sekunden.", "In Fish Rescue öffnen", "Fish Rescue bei Google Play laden", "Noch kein Spiel? Installieren und den Link nochmal antippen."],
+    es: ["¡Te han retado!", "Puntuación a superar", "Mismo tablero, mismos peces, 90 segundos.", "Abrir en Fish Rescue", "Consigue Fish Rescue en Google Play", "¿Aún no tienes el juego? Instálalo y vuelve a tocar el enlace."],
+    fr: ["On t'a lancé un défi !", "Score à battre", "Même plateau, mêmes poissons, 90 secondes.", "Ouvrir dans Fish Rescue", "Installer Fish Rescue sur Google Play", "Pas encore le jeu ? Installe-le, puis touche à nouveau le lien."],
+    id: ["Temanmu menantangmu!", "Skor yang harus dikalahkan", "Papan sama, ikan sama, 90 detik.", "Buka di Fish Rescue", "Dapatkan Fish Rescue di Google Play", "Belum punya game-nya? Instal dulu, lalu ketuk tautannya lagi."],
+    it: ["Hai ricevuto una sfida!", "Punteggio da battere", "Stesso tabellone, stessi pesci, 90 secondi.", "Apri in Fish Rescue", "Scarica Fish Rescue da Google Play", "Non hai ancora il gioco? Installalo e tocca di nuovo il link."],
+    ja: ["友だちから挑戦状！", "目標スコア", "同じボード、同じ魚、90秒。", "Fish Rescueで開く", "Google PlayでFish Rescueを入手", "まだゲームがない場合は、インストールしてからもう一度リンクをタップしてね。"],
+    ko: ["친구가 도전장을 보냈어요!", "넘어야 할 점수", "같은 보드, 같은 물고기, 90초.", "Fish Rescue에서 열기", "Google Play에서 Fish Rescue 받기", "아직 게임이 없나요? 설치한 뒤 링크를 다시 눌러 주세요."],
+    pl: ["Masz wyzwanie!", "Wynik do pobicia", "Ta sama plansza, te same ryby, 90 sekund.", "Otwórz w Fish Rescue", "Pobierz Fish Rescue z Google Play", "Nie masz jeszcze gry? Zainstaluj ją i kliknij link jeszcze raz."],
+    pt: ["Você recebeu um desafio!", "Pontuação a bater", "Mesmo tabuleiro, mesmos peixes, 90 segundos.", "Abrir no Fish Rescue", "Baixe o Fish Rescue no Google Play", "Ainda não tem o jogo? Instale e toque no link de novo."],
+    ru: ["Тебе бросили вызов!", "Нужно обогнать", "То же поле, те же рыбки, 90 секунд.", "Открыть в Fish Rescue", "Скачать Fish Rescue в Google Play", "Игры ещё нет? Установи её и нажми на ссылку снова."],
+    th: ["เพื่อน\u200Bส่ง\u200Bคำ\u200Bท้า\u200Bมา!", "คะแนน\u200Bที่\u200Bต้อง\u200Bเอาชนะ", "กระดาน\u200Bเดียวกัน ปลา\u200Bชุด\u200Bเดียวกัน 90 วินาที", "เปิด\u200Bใน Fish Rescue", "ดาวน์โหลด Fish Rescue บน Google Play", "ยัง\u200Bไม่มี\u200Bเกม? ติดตั้ง\u200Bก่อน แล้ว\u200Bแตะ\u200Bลิงก์\u200Bอีก\u200Bครั้ง"],
+    tr: ["Sana meydan okundu!", "Geçmen gereken skor", "Aynı tahta, aynı balıklar, 90 saniye.", "Fish Rescue'da aç", "Fish Rescue'yu Google Play'den indir", "Oyun yok mu? Yükle, sonra bağlantıya tekrar dokun."],
+    vi: ["Bạn bè thách đấu bạn!", "Điểm cần vượt", "Cùng bàn, cùng cá, 90 giây.", "Mở trong Fish Rescue", "Tải Fish Rescue trên Google Play", "Chưa có game? Cài đặt rồi chạm lại vào liên kết nhé."]
+  };
+  var langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"]);
+  var lang = "en";
+  for (var i = 0; i < langs.length; i++) {
+    var l = String(langs[i]).toLowerCase().split("-")[0];
+    if (T[l]) { lang = l; break; }
+  }
+  var t = T[lang];
+  document.documentElement.lang = lang;
+  var ids = ["title", "label", "rules", "open", "store", "hint"];
+  for (var k = 0; k < ids.length; k++) document.getElementById(ids[k]).textContent = t[k];
+
+  // The code: version.seed.score.fish.check, letters, digits, '.', '_' only.
+  var code = decodeURIComponent(location.hash.replace(/^#/, "")).trim();
+  if (!/^[0-9A-Za-z_.]{5,80}$/.test(code)) code = "";
+  var parts = code.split(".");
+  if (code && parts.length === 5) {
+    var score = parseInt(parts[2], 36);
+    if (isFinite(score) && score >= 0) {
+      document.getElementById("score").textContent = new Intl.NumberFormat(lang).format(score);
+      document.getElementById("scoreBlock").className = "";
+    }
+  }
+
+  var store = "https://play.google.com/store/apps/details?id=com.bulgasarinim.fishrescue";
+  var open = document.getElementById("open");
+  var android = /Android/i.test(navigator.userAgent);
+  if (!code) {
+    open.className = "hidden";
+    return;
+  }
+  // Android: an intent link opens the game, or the Play Store when it is not
+  // installed. Elsewhere the game's own scheme (does nothing without it).
+  open.href = android
+    ? "intent://challenge/" + code + "#Intent;scheme=fishrescue;S.browser_fallback_url=" + encodeURIComponent(store) + ";end"
+    : "fishrescue://challenge/" + code;
+  // Straight into the game when the page opens from a tapped link; the
+  // buttons stay for browsers that block it.
+  if (android) setTimeout(function () { location.href = open.href; }, 300);
+})();
+</script>
+</body>
+</html>
